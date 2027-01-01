@@ -10,6 +10,16 @@ Compare Naive Bayes and a decision tree, explore sentiment trends and identify r
 
 ![ReviewRadar with synthetic sample data](dashboard.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Review CSV"] --> N1["Extract word counts"] --> N2["Naive Bayes predictions"] --> N3["Compare sentiment labels"] --> N4["Monthly trends and complaint terms"]
+    N1 --> N5["Decision tree predictions"] --> N3
+    N6["Synthetic training reviews"] --> N7["Optional class balancing"] --> N2
+    N7 --> N5
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
