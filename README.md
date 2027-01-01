@@ -1,5 +1,9 @@
 # ReviewRadar
 
+**Subject**  Programming for Data Science (R and Shiny)
+
+**Concepts**  Text classification, multinomial Naive Bayes, decision trees and class balancing
+
 Compare Naive Bayes and a decision tree, explore sentiment trends and identify recurring complaint terms.
 
 **[Launch the interactive dashboard](https://rishika1099.github.io/Customer-Feedback-Sentiment-Analysis/)** · [Sample CSV](sample.csv) · [Shiny source](app/app.R)
