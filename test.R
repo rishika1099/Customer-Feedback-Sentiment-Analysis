@@ -1,0 +1,18 @@
+source("app/app.R")
+d <- parse_data(csv_text(example))
+stopifnot(inherits(try(parse_data("wrong\nx"),silent=TRUE),"try-error"))
+inp <- list(model="Naive Bayes",balance=TRUE,sentiment="All",query="")
+r <- analyze(d,inp)
+stopifnot(nrow(r$rows)>0,nchar(csv_text(r$rows))>50)
+stopifnot(r$rows$bayes[1]=="Positive",r$rows$bayes[2]=="Negative")
+inp$model <- "Decision tree"
+stopifnot(analyze(d,inp)$rows$sentiment[2]=="Negative")
+testServer(server, {
+  do.call(session$setInputs, list(model="Naive Bayes",balance=TRUE,sentiment="All",query=""))
+  stopifnot(grepl("Export CSV",output$dashboard$html))
+  session$setInputs(upload=list(text="wrong\nx",name="wrong.csv"))
+  stopifnot(grepl("Check your file",output$dashboard$html))
+  session$setInputs(upload=list(text=csv_text(example),name="valid.csv"))
+  stopifnot(grepl("Export CSV",output$dashboard$html))
+})
+cat(brand, "checks passed\n")
