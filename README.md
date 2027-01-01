@@ -20,6 +20,22 @@ flowchart TD
     N7 --> N5
 ```
 
+## How R and Shiny work in this app
+
+[app.R](app/app.R) defines the Shiny controls and the R calculations. For GitHub Pages, [build.R](build.R) exports the app with Shinylive. The browser loads webR to execute R locally. When an input changes, Shiny reruns the dashboard code and calls `analyze(data(),input)` with the current data and settings.
+
+**Compare predictions for a review**
+
+1. R splits the text into words and counts matches against the training vocabulary. Balancing repeats negative training examples when enabled.
+2. R computes Naive Bayes scores from word frequencies. A separate function, `tree_score()`, uses counts of words specific to each class.
+3. The table displays both labels. If a review contains no recognized words, `classify()` marks it as uncertain.
+
+From [app.R](app/app.R#L144)
+
+```r
+d$tree <- classify(tr)
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
